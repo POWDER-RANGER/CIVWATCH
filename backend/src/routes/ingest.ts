@@ -10,7 +10,7 @@ const router  = Router();
 const ingestSchema = z.object({
   source: z.string().trim().min(1).max(200),
   content: z.string().trim().min(1).max(100_000),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 interface MLPredictResult {

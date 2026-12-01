@@ -65,7 +65,7 @@ try {
 } catch (error) {
   if (error instanceof z.ZodError) {
     console.error('Environment validation failed:');
-    error.errors.forEach((e) => {
+    error.issues.forEach((e) => {
       console.error(`  ${e.path.join('.')}: ${e.message}`);
     });
   }

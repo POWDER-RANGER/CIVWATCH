@@ -22,7 +22,7 @@ export function validateBody<T>(schema: ZodSchema<T>) {
       if (error instanceof ZodError) {
         res.status(400).json({
           error: 'Validation failed',
-          details: error.errors.map((e) => ({
+          details: error.issues.map((e) => ({
             path: e.path.join('.'),
             message: e.message,
           })),
@@ -44,7 +44,7 @@ export function validateQuery<T>(schema: ZodSchema<T>) {
       if (error instanceof ZodError) {
         res.status(400).json({
           error: 'Query validation failed',
-          details: error.errors.map((e) => ({
+          details: error.issues.map((e) => ({
             path: e.path.join('.'),
             message: e.message,
           })),
@@ -66,7 +66,7 @@ export function validateParams<T>(schema: ZodSchema<T>) {
       if (error instanceof ZodError) {
         res.status(400).json({
           error: 'Params validation failed',
-          details: error.errors.map((e) => ({
+          details: error.issues.map((e) => ({
             path: e.path.join('.'),
             message: e.message,
           })),
