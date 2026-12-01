@@ -12,7 +12,7 @@ export const CivicRecordSchema = z.object({
   geocell:     z.string().nullable(),
   occurred_at: z.coerce.date(),
   ingested_at: z.coerce.date(),
-  flags:       z.record(z.unknown()).optional(),
+  flags:       z.record(z.string(), z.unknown()).optional(),
 });
 export type CivicRecord = z.infer<typeof CivicRecordSchema>;
 

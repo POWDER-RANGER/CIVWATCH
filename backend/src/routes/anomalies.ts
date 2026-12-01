@@ -20,7 +20,7 @@ const scoreSchema = z.object({
   score: z.number().min(0).max(1),
   label: z.string().trim().min(1).max(128).optional().default('anomalous'),
   method: z.string().trim().min(1).max(64).optional().default('manual'),
-  flags: z.record(z.unknown()).optional(),
+  flags: z.record(z.string(), z.unknown()).optional(),
 });
 
 function isValidISODate(val: string): boolean {
